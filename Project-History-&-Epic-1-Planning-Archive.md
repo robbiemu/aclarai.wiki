@@ -64,6 +64,26 @@ This section contains the historical planning and decision-making documents for 
 - [Idea: Sketch How to Use a BERT Model with LlamaIndex](Idea-sketch-how-to-use-a-BERT-model-with-llamaindex)
 - [Idea: Default Plugin Task](Idea-default-plugin-task)
 
+## Architectural Documentation (Pre-refactoring)
+
+- [On: Claim Generation](On-Claim-Generation)
+- [On: Concepts](On-Concepts)
+- [On: Docker External Services Integration Plan](On-Docker-External-Services-Integration-Plan)
+- [On: Error Handling and Resilience](On-Error-Handling-And-Resilience)
+- [On: Evaluation Agents](On-Evaluation-Agents)
+- [On: Filehandle Conflicts](On-Filehandle-Conflicts)
+- [On: Graph Vault Synchronization](On-Graph-Vault-Synchronization)
+- [On: Linking Claims to Concepts](On-Linking-Claims-To-Concepts)
+- [On: LLM Interaction Strategy](On-Llm-Interaction-Strategy)
+- [On: Noun Phrase Extraction](On-Noun-Phrase-Extraction)
+- [On: Pluggable Formats](On-Pluggable-Formats)
+- [On: RAG Workflow](On-Rag-Workflow)
+- [On: Refreshing Concept Embeddings](On-Refreshing-Concept-Embeddings)
+- [On: Sentence Splitting](On-Sentence-Splitting)
+- [On: Vault Layout and Type Inference](On-Vault-Layout-And-Type-Inference)
+- [On: Vector Stores](On-Vector-Stores)
+- [On: Writing Vault Documents](On-Writing-Vault-Documents)
+
 ---
 
 **Note:** This content represents the historical development process and may not reflect the current state of the system. For current documentation, please refer to the main repository's `docs/` directory.
