@@ -16,7 +16,7 @@ Here is a selection of the necessary user stories, ensuring alignment with your 
 
 * As a user, I want to easily import my ChatGPT conversation history (JSON export) into aclarai, so that I can start organizing my AI interactions.
 
-  * [Implement default plugin for pluggable format conversion system](Sprint-plan.md#sprint-2-ingestion-and-block-generation-1-week)
+  * [Implement default plugin for pluggable format conversion system](epic_1/Sprint-plan.md#sprint-2-ingestion-and-block-generation-1-week)
   * [Build Gradio Import Panel](Sprint-plan.md#sprint-7-import-ux--evaluation-display)
 * As a user, I want aclarai to automatically convert imported conversations into standard Markdown, so that they integrate seamlessly with my Obsidian vault.
 
