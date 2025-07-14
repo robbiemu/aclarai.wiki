@@ -66,6 +66,16 @@ This section contains the historical planning and decision-making documents for 
 
 ## Architectural Documentation (Pre-refactoring)
 
+### System Architecture
+- [Architecture Overview](Architecture)
+- [Graph Schema](Graph-Schema)
+
+### Design Documents
+- [Design: Config Panel](Design-Config-Panel)
+- [Design: Import Panel](Design-Import-Panel)
+- [Design: Review Panel](Design-Review-Panel)
+
+### Technical Architecture
 - [On: Claim Generation](On-Claim-Generation)
 - [On: Concepts](On-Concepts)
 - [On: Docker External Services Integration Plan](On-Docker-External-Services-Integration-Plan)
