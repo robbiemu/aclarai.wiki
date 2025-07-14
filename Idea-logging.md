@@ -2,7 +2,7 @@ You're absolutely right to push for precision and clarity! Let's refine the logg
 
 ---
 
-## `docs/arch/on-logging_strategy.md`
+## `Idea-logging.md`
 
 # 📝 Logging Strategy
 

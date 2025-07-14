@@ -1,15 +1,15 @@
 # Tarefa: Vincular Conceitos a Assuntos
 
 ## Descrição
-Implementar um sistema para vincular `(:Concept)` nodes às suas respectivas páginas de assunto (`[[Subject:XYZ]]`) e, opcionalmente, criar arestas `(:Concept)-[:PART_OF]->(:Subject)` no grafo de conhecimento. Este processo adicionará links de rodapé em cada arquivo Markdown `[[Concept]]` (conforme o formato de `docs/arch/on-writing_vault_documents.md`), garantindo a rastreabilidade e a navegação bidirecional entre conceitos e assuntos.
+Implementar um sistema para vincular `(:Concept)` nodes às suas respectivas páginas de assunto (`[[Subject:XYZ]]`) e, opcionalmente, criar arestas `(:Concept)-[:PART_OF]->(:Subject)` no grafo de conhecimento. Este processo adicionará links de rodapé em cada arquivo Markdown `[[Concept]]` (conforme o formato de `On-Writing-Vault-Documents.md`), garantindo a rastreabilidade e a navegação bidirecional entre conceitos e assuntos.
 
 ## Escopo
 
 ### Incluído
 - Implementação de um sistema para identificar a qual assunto (ou assuntos) cada `(:Concept)` node pertence, utilizando os resultados do sistema de clustering de conceitos.
-- Desenvolvimento de lógica para **adicionar links de rodapé** em cada arquivo Markdown `[[Concept]]` para sua(s) página(s) de assunto correspondente(s). O formato e a localização desses links devem ser consistentes com o design de `docs/arch/on-writing_vault_documents.md` (e.g., uma nova seção "Part Of Subjects").
-- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em `docs/project/epic_1/sprint_3-Create_agent_and_integration_for_Tier_2.md` e detalhada em `docs/arch/on-filehandle_conflicts.md`, para garantir a segurança e integridade dos arquivos `[[Concept]]` durante a atualização.
-- **Garantia de que os arquivos `[[Concept]]` modificados mantenham seus marcadores `aclarai:id` e `ver=`** e que o `ver=` seja incrementado, para compatibilidade com o sistema de sincronização do vault (`docs/arch/on-graph_vault_synchronization.md`).
+- Desenvolvimento de lógica para **adicionar links de rodapé** em cada arquivo Markdown `[[Concept]]` para sua(s) página(s) de assunto correspondente(s). O formato e a localização desses links devem ser consistentes com o design de `On-Writing-Vault-Documents.md` (e.g., uma nova seção "Part Of Subjects").
+- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`, para garantir a segurança e integridade dos arquivos `[[Concept]]` durante a atualização.
+- **Garantia de que os arquivos `[[Concept]]` modificados mantenham seus marcadores `aclarai:id` e `ver=`** e que o `ver=` seja incrementado, para compatibilidade com o sistema de sincronização do vault (`On-Graph-Vault-Synchronization.md`).
 - Implementação **opcional** de atualização do grafo com arestas `(:Concept)-[:PART_OF]->(:Subject)` no Neo4j, modelando explicitamente essa relação de pertencimento.
 - Integração com o sistema de clustering de conceitos (que fornece os grupos de conceitos) e com o sistema de geração de páginas de assunto (que cria os `[[Subject:XYZ]]` files).
 - Este processo será executado como parte de um job agendado, provavelmente após a conclusão do `subject_group_refresh` ou como um job dependente.
@@ -25,7 +25,7 @@ Implementar um sistema para vincular `(:Concept)` nodes às suas respectivas pá
 
 ## Critérios de Aceitação
 - O sistema identifica corretamente a qual assunto (ou assuntos) cada conceito pertence com base nos clusters fornecidos.
-- Links de rodapé são adicionados corretamente em cada arquivo `[[Concept]]` para sua(s) página(s) de assunto, seguindo o formato especificado em `docs/arch/on-writing_vault_documents.md`.
+- Links de rodapé são adicionados corretamente em cada arquivo `[[Concept]]` para sua(s) página(s) de assunto, seguindo o formato especificado em `On-Writing-Vault-Documents.md`.
 - A escrita do arquivo `[[Concept]]` utiliza a lógica de escrita atômica de forma robusta e segura.
 - Os arquivos `[[Concept]]` modificados mantêm seus marcadores `aclarai:id` e `ver=` e o `ver=` é incrementado.
 - A atualização opcional do grafo com arestas `(:Concept)-[:PART_OF]->(:Subject)` funciona adequadamente, se implementada.
@@ -34,11 +34,11 @@ Implementar um sistema para vincular `(:Concept)` nodes às suas respectivas pá
 - Testes automatizados demonstram a funcionalidade e robustez da vinculação, incluindo cenários de conceitos pertencentes a múltiplos assuntos.
 
 ## Dependências
-- Sistema de clustering de conceitos implementado (`docs/project/epic_1/sprint_10-Implement_Concept_clustering_job.md`), fornecendo os mapeamentos de conceito para cluster/assunto.
-- Sistema de geração de páginas de assunto implementado (`docs/project/epic_1/sprint_10-Implement_Subject_Summary_Agent.md`), garantindo que as páginas `[[Subject:XYZ]]` existam.
+- Sistema de clustering de conceitos implementado (`epic_1/Sprint-10-Implement-Concept-clustering-job.md`), fornecendo os mapeamentos de conceito para cluster/assunto.
+- Sistema de geração de páginas de assunto implementado (`epic_1/Sprint-10-Implement-subject-summary-agent.md`), garantindo que as páginas `[[Subject:XYZ]]` existam.
 - Neo4j configurado e populado com `(:Concept)` e `(:Subject)` nodes (os `(:Subject)` nodes são criados pelo `Subject Summary Agent`).
 - Acesso ao sistema de arquivos para leitura e atualização de arquivos Markdown `[[Concept]]`.
-- Lógica de escrita atômica para arquivos Markdown implementada (`docs/project/epic_1/sprint_3-Create_agent_and_integration_for_Tier_2.md`).
+- Lógica de escrita atômica para arquivos Markdown implementada (`epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`).
 
 ## Entregáveis
 - Código-fonte do sistema de vinculação de conceitos a assuntos (dentro do serviço `aclarai-core` ou `scheduler`).

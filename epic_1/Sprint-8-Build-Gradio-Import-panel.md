@@ -1,19 +1,19 @@
 # Tarefa: Construir Painel de Importação Gradio
 
 ## Descrição
-Desenvolver um Painel de Importação completo utilizando Gradio, fornecendo uma interface de usuário intuitiva para que os usuários possam fazer upload e processar arquivos de conversação. Este painel integrará o orquestrador de plugins de importação (da tarefa anterior), selecionará automaticamente o plugin apropriado e exibirá o status da importação, fornecendo feedback em tempo real e um resumo pós-importação, conforme o design em `docs/arch/design_import_panel.md`.
+Desenvolver um Painel de Importação completo utilizando Gradio, fornecendo uma interface de usuário intuitiva para que os usuários possam fazer upload e processar arquivos de conversação. Este painel integrará o orquestrador de plugins de importação (da tarefa anterior), selecionará automaticamente o plugin apropriado e exibirá o status da importação, fornecendo feedback em tempo real e um resumo pós-importação, conforme o design em `Design-Import-Panel.md`.
 
 ## Escopo
 
 ### Incluído
 - Implementação de um **Painel Gradio** que inclua:
-    - Um **seletor de arquivo (`gr.File`)** para upload de arquivos de conversação, conforme o requisito do plano de sprint "File picker for uploading raw conversation files". Os formatos aceitos incluem `.json`, `.md`, `.txt`, `.csv`, `.zip`, conforme `docs/arch/design_import_panel.md` (Seção 1).
-    - Uma **área de log (`gr.Textbox`)** ou componente similar para exibir a "Live Import Queue" (fila de importação ao vivo) com o status de cada arquivo (`✅ Imported`, `❌ Failed`, `⚠️ Fallback`), fornecendo o feedback em tempo real mencionado em `docs/arch/design_import_panel.md` (Seção 3).
+    - Um **seletor de arquivo (`gr.File`)** para upload de arquivos de conversação, conforme o requisito do plano de sprint "File picker for uploading raw conversation files". Os formatos aceitos incluem `.json`, `.md`, `.txt`, `.csv`, `.zip`, conforme `Design-Import-Panel.md` (Seção 1).
+    - Uma **área de log (`gr.Textbox`)** ou componente similar para exibir a "Live Import Queue" (fila de importação ao vivo) com o status de cada arquivo (`✅ Imported`, `❌ Failed`, `⚠️ Fallback`), fornecendo o feedback em tempo real mencionado em `Design-Import-Panel.md` (Seção 3).
 - Desenvolvimento da lógica de frontend para **seleção automática do plugin apropriado** para o arquivo carregado, chamando o método `can_accept()` do orquestrador de plugins (da tarefa anterior de Sprint 8), conforme o requisito do plano de sprint "Selects appropriate format plugin automatically via can_accept()".
 - Integração robusta com o **orquestrador de plugins de importação** (da tarefa anterior de Sprint 8) para processar o arquivo e emitir o Markdown Tier 1, conforme o requisito do plano de sprint "Invokes plugin orchestrator to emit Tier 1 Markdown".
 - Exibição clara e em tempo real do **status de importação** para cada arquivo (sucesso, ignorado - ex: duplicata, erro - ex: falha de conversão), utilizando os componentes de UI apropriados do Gradio, conforme o requisito do plano de sprint "Displays import status (success, skipped, error)".
-- Suporte visual explícito para o **plugin de fallback** quando nenhum plugin específico aceita o arquivo, indicando que o fallback foi utilizado, conforme o requisito do plano de sprint "Supports fallback plugin if no plugin accepts the file" e `docs/arch/design_import_panel.md` (Seção 3).
-- Implementação de uma **"Post-import Summary"** (resumo pós-importação) que aparece após todos os arquivos serem processados, exibindo contagens de arquivos importados, ignorados e falhos, e links para os arquivos importados (conforme `docs/arch/design_import_panel.md`, Seção 4).
+- Suporte visual explícito para o **plugin de fallback** quando nenhum plugin específico aceita o arquivo, indicando que o fallback foi utilizado, conforme o requisito do plano de sprint "Supports fallback plugin if no plugin accepts the file" e `Design-Import-Panel.md` (Seção 3).
+- Implementação de uma **"Post-import Summary"** (resumo pós-importação) que aparece após todos os arquivos serem processados, exibindo contagens de arquivos importados, ignorados e falhos, e links para os arquivos importados (conforme `Design-Import-Panel.md`, Seção 4).
 - Documentação clara do uso e extensão do painel de importação, incluindo como ele interage com o orquestrador e os plugins.
 
 ### Excluído
@@ -36,7 +36,7 @@ Desenvolver um Painel de Importação completo utilizando Gradio, fornecendo uma
 - Gerenciador de plugins e orquestrador de importação implementados (da tarefa anterior de Sprint 8).
 - Gradio instalado e configurado (de Sprint 1).
 - Pelo menos um plugin de importação funcional (ex: o plugin de fallback de Sprint 2).
-- Plugin de fallback implementado e funcional (de Sprint 2, conforme `docs/arch/idea-default_plugin_task.md`).
+- Plugin de fallback implementado e funcional (de Sprint 2, conforme `Idea-default-plugin-task.md`).
 
 ## Entregáveis
 - Código-fonte do Painel de Importação Gradio (dentro de `services/aclarai-ui`).
@@ -52,7 +52,7 @@ Desenvolver um Painel de Importação completo utilizando Gradio, fornecendo uma
 - **Risco**: Problemas de compatibilidade ou desempenho com uploads de arquivos grandes no Gradio.
   - **Mitigação**: Testar com arquivos de tamanhos variados. O Gradio lida bem com uploads, mas para arquivos *extremamente* grandes, pode ser necessário otimizar a forma como o orquestrador processa internamente (o que está fora do escopo desta tarefa).
 - **Risco**: Experiência de usuário confusa devido a feedback insuficiente ou layout desorganizado.
-  - **Mitigação**: Focar no design intuitivo e no feedback claro em cada etapa, seguindo rigorosamente o layout e os componentes definidos em `docs/arch/design_import_panel.md`.
+  - **Mitigação**: Focar no design intuitivo e no feedback claro em cada etapa, seguindo rigorosamente o layout e os componentes definidos em `Design-Import-Panel.md`.
 - **Risco**: Falhas durante o processo de importação não são comunicadas claramente ao usuário.
   - **Mitigação**: Implementar tratamento robusto de erros no frontend, exibindo mensagens claras e úteis para o usuário em caso de falha de um plugin ou do orquestrador.
 

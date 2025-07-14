@@ -1,19 +1,19 @@
 # Tarefa: Aplicar Limiares de Avaliação para Vinculação e Filtragem
 
 ## Descrição
-Implementar um sistema para aplicar limiares de avaliação na vinculação de conceitos e na filtragem de claims. Este sistema utilizará as pontuações de qualidade dos claims (`entailed_score`, `coverage_score`, `decontextualization_score`) para determinar quais claims devem ser vinculados a conceitos, promovidos para o conhecimento base do usuário (Tier 2/3 Markdown) ou incluídos em resumos. A lógica seguirá o método de média geométrica e as regras de filtragem definidas em `docs/arch/on-evaluation_agents.md` e `docs/project/technical_overview.md`.
+Implementar um sistema para aplicar limiares de avaliação na vinculação de conceitos e na filtragem de claims. Este sistema utilizará as pontuações de qualidade dos claims (`entailed_score`, `coverage_score`, `decontextualization_score`) para determinar quais claims devem ser vinculados a conceitos, promovidos para o conhecimento base do usuário (Tier 2/3 Markdown) ou incluídos em resumos. A lógica seguirá o método de média geométrica e as regras de filtragem definidas em `On-Evaluation-Agents.md` e `Technical-Overview.md`.
 
 ## Escopo
 
 ### Incluído
-- Implementação do **cálculo da média geométrica** a partir das três pontuações de avaliação de um claim (`entailed_score`, `coverage_score`, `decontextualization_score`), conforme a fórmula em `docs/arch/on-evaluation_agents.md` (Seção "Scoring Interpretation").
+- Implementação do **cálculo da média geométrica** a partir das três pontuações de avaliação de um claim (`entailed_score`, `coverage_score`, `decontextualization_score`), conforme a fórmula em `On-Evaluation-Agents.md` (Seção "Scoring Interpretation").
 - Desenvolvimento de **lógica centralizada de filtragem** que:
-    - Verifica se todas as três pontuações (`entailed_score`, `coverage_score`, `decontextualization_score`) são **não-nulas**. Se qualquer uma for `null`, o claim é imediatamente excluído do processamento downstream (conforme `docs/arch/on-evaluation_agents.md`, "Scoring Interpretation").
-    - Compara a média geométrica calculada com um **limiar de qualidade do sistema** (configurável via `docs/arch/design_config_panel.md`, Seção 2 "Thresholds & Parameters").
+    - Verifica se todas as três pontuações (`entailed_score`, `coverage_score`, `decontextualization_score`) são **não-nulas**. Se qualquer uma for `null`, o claim é imediatamente excluído do processamento downstream (conforme `On-Evaluation-Agents.md`, "Scoring Interpretation").
+    - Compara a média geométrica calculada com um **limiar de qualidade do sistema** (configurável via `Design-Config-Panel.md`, Seção 2 "Thresholds & Parameters").
 - Aplicação desses limiares e da lógica de filtragem nas seguintes operações:
-    - **Vinculação de Conceitos:** Apenas claims que atendem aos critérios de qualidade (não-nulos e média geométrica ≥ limiar) podem ser vinculados a conceitos via `SUPPORTS_CONCEPT` ou `CONTRADICTS_CONCEPT` (conforme `docs/arch/on-linking_claims_to_concepts.md` e `docs/project/technical_overview.md`, Seção IV.C "Edge Creation Rules & Confidence Weighting"). Claims que não atendem aos critérios, mas ainda mencionam um conceito, podem ser vinculados via `MENTIONS_CONCEPT`.
-    - **Promoção de Claims:** Claims que atendem aos critérios de qualidade são considerados para inclusão em arquivos Markdown Tier 2 e Tier 3 (conforme `docs/arch/on-evaluation_agents.md`, "Promotion Logic").
-    - **Inclusão em Resumos:** Apenas claims que atendem aos critérios de qualidade são utilizados pelos agentes de resumo para gerar conteúdo Tier 2 e Tier 3 (conforme `docs/arch/on-writing_vault_documents.md`).
+    - **Vinculação de Conceitos:** Apenas claims que atendem aos critérios de qualidade (não-nulos e média geométrica ≥ limiar) podem ser vinculados a conceitos via `SUPPORTS_CONCEPT` ou `CONTRADICTS_CONCEPT` (conforme `On-Linking-Claims-To-Concepts.md` e `Technical-Overview.md`, Seção IV.C "Edge Creation Rules & Confidence Weighting"). Claims que não atendem aos critérios, mas ainda mencionam um conceito, podem ser vinculados via `MENTIONS_CONCEPT`.
+    - **Promoção de Claims:** Claims que atendem aos critérios de qualidade são considerados para inclusão em arquivos Markdown Tier 2 e Tier 3 (conforme `On-Evaluation-Agents.md`, "Promotion Logic").
+    - **Inclusão em Resumos:** Apenas claims que atendem aos critérios de qualidade são utilizados pelos agentes de resumo para gerar conteúdo Tier 2 e Tier 3 (conforme `On-Writing-Vault-Documents.md`).
 - Integração da lógica de filtragem com os pipelines existentes de claim-to-concept (Sprint 5) e atualização do vault (Sprint 3 e 4).
 - Documentação clara do processo de aplicação de limiares, incluindo a fórmula da média geométrica, as regras de filtragem e seus efeitos no fluxo de dados.
 - Implementação de testes para verificar o correto funcionamento da média geométrica e da lógica de filtragem em diversos cenários (claims de alta/baixa qualidade, com/sem `null` scores).
@@ -58,7 +58,7 @@ Implementar um sistema para aplicar limiares de avaliação na vinculação de c
   - **Mitigação**: Centralizar a lógica de filtragem em um único módulo ou função que todos os componentes downstream devem chamar. Garantir que os testes cubram a aplicação consistente dos filtros em todos os pontos de uso.
 
 ## Notas Técnicas
-- A média geométrica é a métrica de escolha para balancear os diferentes aspectos de qualidade (`docs/arch/on-evaluation_agents.md`).
+- A média geométrica é a métrica de escolha para balancear os diferentes aspectos de qualidade (`On-Evaluation-Agents.md`).
 - O tratamento de `null` scores é crucial: qualquer `null` score deve automaticamente desqualificar o claim para promoção ou vinculação forte, sem a necessidade de calcular a média geométrica.
 - O logging detalhado das decisões de filtragem (claim aceito/rejeitado e por quê) será fundamental para a depuração e calibração dos limiares.
 - A lógica de filtragem deve ser flexível o suficiente para permitir ajustes futuros nos limiares através do arquivo de configuração.

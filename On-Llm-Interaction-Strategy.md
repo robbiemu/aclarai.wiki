@@ -14,7 +14,7 @@ To provide clear guidelines for prompt management, response handling, and resour
 
 aclarai's agents are designed to dynamically select which LLM to use based on centralized configuration, decoupling model choice from agent code.
 
-*   **How it works:** Each agent specifies a model "role" (e.g., `claimify.selection`, `concept_linker`, `trending_concepts_agent`). The `settings/aclarai.config.yaml` (`docs/arch/design_config_panel.md`) maps these roles to specific LLM providers and models (e.g., `gpt-4`, `claude-3-opus`, `openrouter:gemma-2b`, `ollama:mistral`). Agents then instantiate their assigned LLM using LlamaIndex's `llm` abstractions.
+*   **How it works:** Each agent specifies a model "role" (e.g., `claimify.selection`, `concept_linker`, `trending_concepts_agent`). The `settings/aclarai.config.yaml` (`Design-Config-Panel.md`) maps these roles to specific LLM providers and models (e.g., `gpt-4`, `claude-3-opus`, `openrouter:gemma-2b`, `ollama:mistral`). Agents then instantiate their assigned LLM using LlamaIndex's `llm` abstractions.
 *   **Benefit:** This approach provides flexibility to tune processing quality and cost globally without modifying individual agent code.
 
 ---
@@ -95,7 +95,7 @@ This is the critical step where the agent transitions from *acting* (using tools
 2.  **Post-Processing and Validation:** aclarai's agent (the Python class) receives this captured JSON string from the `CodeActAgent`'s execution. It then performs:
     *   **Parsing:** `json.loads()` to convert the string to a Python dictionary.
     *   **Schema Validation:** Verification that the parsed output adheres to the expected schema (e.g., `entailed_score` is a float between 0.0 and 1.0).
-    *   **Error Handling:** If parsing or validation fails, the agent logs the invalid response and triggers specific failure handling (e.g., retries, marking as `null`), as detailed in `docs/arch/on-error_handling_and_resilience.md`.
+    *   **Error Handling:** If parsing or validation fails, the agent logs the invalid response and triggers specific failure handling (e.g., retries, marking as `null`), as detailed in `On-Error-Handling-And-Resilience.md`.
     *   **Transformation:** Validated output is transformed into aclarai's internal data models for persistence (e.g., Neo4j properties, Markdown metadata).
 
 *   **Benefit:** This approach allows agents to leverage LlamaIndex's powerful reasoning and tool-use capabilities to make informed decisions, while reliably producing structured JSON data for programmatic consumption, ensuring data integrity.
@@ -111,18 +111,18 @@ Agents manage LLM context by constructing relevant and concise inputs, building 
 For agents processing sequential data, such as the Claimify pipeline's steps (Selection, Disambiguation, Decomposition), aclarai employs a configurable "sliding window" to provide local context.
 
 *   **How it works:** When processing a focal sentence (`sentence_i`), the agent dynamically extracts `p` previous sentences and `f` following sentences from the ordered sequence of a Tier 1 document. This precisely constructed `window_context_string` is then injected into the LLM prompt template.
-*   **Benefit:** This custom context construction, defined by `window.claimify.p` and `window.claimify.f` in `settings/aclarai.config.yaml` (`docs/arch/design_config_panel.md`), ensures that LLM agents receive the optimal semantic window for their specific analytical tasks, leading to higher quality claim extraction and evaluation. It's a deliberate choice to enhance LLM performance for conversational analysis beyond generic document chunking.
+*   **Benefit:** This custom context construction, defined by `window.claimify.p` and `window.claimify.f` in `settings/aclarai.config.yaml` (`Design-Config-Panel.md`), ensures that LLM agents receive the optimal semantic window for their specific analytical tasks, leading to higher quality claim extraction and evaluation. It's a deliberate choice to enhance LLM performance for conversational analysis beyond generic document chunking.
 
 ### B. Semantic Context from Vector Database
 
 For Retrieval-Augmented Generation (RAG) tasks, agents leverage aclarai's vector stores to build highly relevant LLM contexts.
 
-*   **How it works:** Agents perform semantic similarity searches on the `utterances` vector store (`docs/arch/on-vector_stores.md`) to retrieve relevant conversational chunks, and on the `concepts` vector store (`docs/arch/on-vector_stores.md`) to find semantically related concepts. The retrieved content is then integrated into the LLM's prompt.
+*   **How it works:** Agents perform semantic similarity searches on the `utterances` vector store (`On-Vector-Stores.md`) to retrieve relevant conversational chunks, and on the `concepts` vector store (`On-Vector-Stores.md`) to find semantically related concepts. The retrieved content is then integrated into the LLM's prompt.
 *   **Benefit:** This ensures the LLM's context is not diluted by irrelevant data and remains optimally sized, improving accuracy and consistency in RAG-driven tasks like summary generation.
 
 ### C. Structured Context from Graph Store
 
 Agents utilize aclarai's Neo4j knowledge graph to provide structured, explicit relationships as context to LLMs.
 
-*   **How it works:** Agents execute targeted Cypher queries (`docs/arch/on-neo4j_interaction.md`) to retrieve specific nodes (e.g., related claims, concept definitions, speaker information) and relationships (e.g., `ORIGINATES_FROM`, `SUPPORTS_CONCEPT`). This structured information is then formatted and injected into the LLM's prompt.
+*   **How it works:** Agents execute targeted Cypher queries (`Idea-neo4J-ineteraction.md`) to retrieve specific nodes (e.g., related claims, concept definitions, speaker information) and relationships (e.g., `ORIGINATES_FROM`, `SUPPORTS_CONCEPT`). This structured information is then formatted and injected into the LLM's prompt.
 *   **Benefit:** Providing explicit graph relationships and attributes as context allows the LLM to reason over a structured understanding of the knowledge, leading to more accurate and grounded outputs compared to relying solely on unstructured text.

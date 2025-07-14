@@ -1,10 +1,10 @@
 Okay, let's create a new architectural document detailing the Neo4j interaction methods, specifically tailored to the needs identified in the sprint tasks.
 
-This document will live under `docs/arch/on-neo4j_interaction.md`.
+This document will live under `Idea-neo4J-ineteraction.md`.
 
 ---
 
-## `docs/arch/on-neo4j_interaction.md`
+## `Idea-neo4J-ineteraction.md`
 
 # 🌐 Neo4j Interaction Strategy for aclarai
 
@@ -259,7 +259,7 @@ graph_store.add_triplets(triplets_to_add)
 
 ## V. Considerations & Best Practices
 
-*   **Consistency:** While different methods are used, ensure that the schema (node labels, relationship types, property names) remains consistent across all interactions, as defined in `docs/project/technical_overview.md`.
+*   **Consistency:** While different methods are used, ensure that the schema (node labels, relationship types, property names) remains consistent across all interactions, as defined in `Technical-Overview.md`.
 *   **Transactions:** Always wrap database operations within explicit transactions (or implicitly via `session.run()` which uses auto-commit by default but can be controlled) to ensure atomicity and data integrity, especially for multi-step operations.
 *   **Batching:** For any operation involving multiple nodes or relationships (creation, update, deletion), use `UNWIND` with the Neo4j Python Driver to send data in batches. This significantly reduces network overhead and improves performance.
 *   **Indexing:** Ensure appropriate indexes are created on frequently queried properties (e.g., `id`, `name`, `timestamp`) for optimal read performance.

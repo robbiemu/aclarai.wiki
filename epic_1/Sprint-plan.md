@@ -1,6 +1,6 @@
 # 🧭 Sprint Plan for POC
 
-## 🟢 **Sprint 1: Foundational Infrastructure**
+## 🟢 **Sprint 1: Foundational Infrast<ructure**
 
 **Goal:** Fully containerized backend with file watching, vault sync, and service scaffolding.
 

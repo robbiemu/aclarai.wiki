@@ -6,24 +6,24 @@ Implementar controles de configuração granulares para jobs agendados no aclara
 ## Escopo
 
 ### Incluído
-- Implementação de controles de configuração para jobs agendados, conforme especificado em `docs/arch/design_config_panel.md` (Seção 5: "Override scheduler behavior per job") e `docs/arch/design_review_panel.md` (Seção 3: "Job Log Preview").
+- Implementação de controles de configuração para jobs agendados, conforme especificado em `Design-Config-Panel.md` (Seção 5: "Override scheduler behavior per job") e `Design-Review-Panel.md` (Seção 3: "Job Log Preview").
 - Suporte para os seguintes estados e parâmetros por job:
     - `enabled: true/false`: Habilita ou desabilita a execução automática do job.
     - `manual_only: true/false`: Indica se o job só pode ser acionado manualmente (quando `enabled` for `true`).
-    - `cron: "0 3 * * *"`: Configura a programação cron para jobs automáticos (conforme `docs/arch/design_config_panel.md`).
-- Implementação de toggles e campos de entrada na UI (Gradio) para gerenciar essas configurações por job, conforme `docs/arch/design_config_panel.md`.
+    - `cron: "0 3 * * *"`: Configura a programação cron para jobs automáticos (conforme `Design-Config-Panel.md`).
+- Implementação de toggles e campos de entrada na UI (Gradio) para gerenciar essas configurações por job, conforme `Design-Config-Panel.md`.
 - Configuração para diversos tipos de jobs agendados, incluindo (mas não limitado a):
     - Higiene de conceito (e.g., `concept_embedding_refresh`).
     - Sincronização do vault (e.g., `vault_sync`).
     - Agentes de resumo (e.g., `concept_summary_refresh`, `subject_summary_refresh`).
-- Persistência das configurações de jobs no arquivo `settings/aclarai.config.yaml` (sob a seção `scheduler:`), seguindo a estrutura de `docs/arch/design_config_panel.md`.
+- Persistência das configurações de jobs no arquivo `settings/aclarai.config.yaml` (sob a seção `scheduler:`), seguindo a estrutura de `Design-Config-Panel.md`.
 - Implementação da lógica no `aclarai-scheduler` para **ler e respeitar** essas configurações por job (`enabled`, `manual_only`, `cron`).
 - Documentação clara de todas as opções de configuração de jobs e seus efeitos.
 - Implementação de logging para alterações de estado de configuração de jobs e suas execuções.
 
 ### Excluído
 - Implementação de agendamento avançado que não seja baseado em cron strings simples (e.g., "executar a cada 5 minutos e 30 segundos").
-- Interface de usuário para visualização *detalhada* de histórico de execução de jobs (e.g., gráficos de tempo de execução, uso de recursos), além do status básico e "próxima execução" (conforme `docs/arch/design_review_panel.md`).
+- Interface de usuário para visualização *detalhada* de histórico de execução de jobs (e.g., gráficos de tempo de execução, uso de recursos), além do status básico e "próxima execução" (conforme `Design-Review-Panel.md`).
 - Otimizações avançadas de desempenho que não são inerentes à leitura/aplicação das configurações.
 - Configuração de infraestrutura de agendamento (e.g., configuração do `APScheduler` em si).
 - Sistema de notificação para falhas de jobs além do logging interno.
@@ -41,7 +41,7 @@ Implementar controles de configuração granulares para jobs agendados no aclara
 ## Dependências
 - Sistema de agendamento de jobs (`aclarai-scheduler` com `APScheduler`) implementado (de Sprint 3).
 - Sistema de persistência de configurações (`settings/aclarai.config.yaml` e sua UI/módulo de gerenciamento, de tarefa anterior deste sprint).
-- Definição clara de todos os jobs configuráveis (especialmente em `docs/arch/design_config_panel.md`).
+- Definição clara de todos os jobs configuráveis (especialmente em `Design-Config-Panel.md`).
 
 ## Entregáveis
 - Código-fonte dos controles de configuração de jobs (dentro do módulo de configuração e no `aclarai-scheduler`).
@@ -62,7 +62,7 @@ Implementar controles de configuração granulares para jobs agendados no aclara
   - **Mitigação**: Fornecer feedback claro na UI (e.g., status "Pausado (Global)", "Habilitado", "Apenas Manual"). A documentação deve explicar claramente a hierarquia dos controles.
 
 ## Notas Técnicas
-- O modelo de dados para as configurações de jobs no `settings/aclarai.config.yaml` deve seguir a estrutura de `docs/arch/design_config_panel.md` (Seção 5, `scheduler:`).
+- O modelo de dados para as configurações de jobs no `settings/aclarai.config.yaml` deve seguir a estrutura de `Design-Config-Panel.md` (Seção 5, `scheduler:`).
 - A UI deve permitir que o usuário veja e edite o `cron` string diretamente, e não apenas toggles simples, para maior flexibilidade.
 - O `aclarai-scheduler` precisará de uma lógica que, para cada job, verifique primeiro a *pausa global* (da tarefa anterior deste sprint) e, em seguida, as configurações específicas do job (`enabled`, `manual_only`).
 - A implementação deve ser modular, permitindo a fácil adição de novos jobs configuráveis no futuro.

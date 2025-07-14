@@ -1,20 +1,20 @@
 # Tarefa: Projetar UI do Painel de Configuração para Subject Summary & Concept Summary Agents
 
 ## Descrição
-Desenvolver a interface de usuário (UI) do painel de configuração para os agentes Subject Summary e Concept Summary, utilizando Gradio. A UI permitirá que os usuários configurem e personalizem a geração de páginas de assunto e conceito, e deverá ler e persistir todas as configurações no arquivo `settings/aclarai.config.yaml`, conforme as especificações em `docs/arch/design_config_panel.md`.
+Desenvolver a interface de usuário (UI) do painel de configuração para os agentes Subject Summary e Concept Summary, utilizando Gradio. A UI permitirá que os usuários configurem e personalizem a geração de páginas de assunto e conceito, e deverá ler e persistir todas as configurações no arquivo `settings/aclarai.config.yaml`, conforme as especificações em `Design-Config-Panel.md`.
 
 ## Escopo
 
 ### Incluído
 - Implementação da UI do painel de configuração em **Gradio**, expandindo a seção "Highlight & Summary" (criada em Sprint 9) para incluir controles para os agentes de resumo de conceito e de assunto.
-- Implementação de controles para o **Subject Summary Agent**, conforme definido em `docs/arch/design_config_panel.md` (Seção 4):
+- Implementação de controles para o **Subject Summary Agent**, conforme definido em `Design-Config-Panel.md` (Seção 4):
     - Sliders ou inputs para `similarity_threshold`, `min_concepts`, e `max_concepts`.
     - Switches de toggle para `allow_web_search` e `skip_if_incoherent`.
     - Campo dropdown ou de texto para `model.subject_summary`.
-- Implementação de controles para o **Concept Summary Agent**, conforme definido em `docs/arch/design_config_panel.md` (Seção 4):
+- Implementação de controles para o **Concept Summary Agent**, conforme definido em `Design-Config-Panel.md` (Seção 4):
     - Input numérico para `max_examples`.
     - Switches de toggle para `skip_if_no_claims` e `include_see_also`.
-- **Sincronização com `settings/aclarai.config.yaml`:** Garantir que a UI sempre leia o estado atual do arquivo de configuração e que qualquer alteração seja persistida imediatamente no arquivo, conforme o comportamento especificado em `docs/arch/design_config_panel.md` (Seção "UI Behavior Notes").
+- **Sincronização com `settings/aclarai.config.yaml`:** Garantir que a UI sempre leia o estado atual do arquivo de configuração e que qualquer alteração seja persistida imediatamente no arquivo, conforme o comportamento especificado em `Design-Config-Panel.md` (Seção "UI Behavior Notes").
 - Implementação de validação de entrada (e.g., para valores numéricos) com feedback visual ao usuário, rejeitando configurações inválidas, conforme `design_config_panel.md`.
 - Documentação clara da interface e da correspondência de cada controle com os parâmetros no arquivo `aclarai.config.yaml`.
 
@@ -34,10 +34,10 @@ Desenvolver a interface de usuário (UI) do painel de configuração para os age
 - A interface é responsiva e acessível dentro dos padrões do Gradio.
 
 ## Dependências
-- Sistema de configuração base implementado, que lê/escreve o arquivo `aclarai.config.yaml` (`docs/project/epic_1/sprint_6-Implement_aclarais_core_config.md`).
-- Estrutura de UI em Gradio estabelecida (`docs/project/epic_1/sprint_1-Scaffold_aclarai_frontend.md`).
-- Definição clara dos parâmetros configuráveis no documento de arquitetura principal: `docs/arch/design_config_panel.md`.
-- Definição dos agentes que esta UI irá configurar: `docs/arch/on-writing_vault_documents.md`.
+- Sistema de configuração base implementado, que lê/escreve o arquivo `aclarai.config.yaml` (`epic_1/Sprint-6-Implement-aclarais-core-config.md`).
+- Estrutura de UI em Gradio estabelecida (`epic_1/Sprint-1-Scaffold-aclarai-frontend.md`).
+- Definição clara dos parâmetros configuráveis no documento de arquitetura principal: `Design-Config-Panel.md`.
+- Definição dos agentes que esta UI irá configurar: `On-Writing-Vault-Documents.md`.
 
 ## Entregáveis
 - Código-fonte da UI do painel de configuração (dentro do serviço `services/aclarai-ui`).

@@ -1,19 +1,19 @@
 # Tarefa: Criar Gerenciador de Plugins e Orquestrador de Importação
 
 ## Descrição
-Desenvolver um gerenciador de plugins e orquestrador de importação centralizado que coordene o processo de ingestão de arquivos de conversação. Este componente será responsável por escanear e selecionar automaticamente o plugin de formato apropriado (incluindo um plugin de fallback), passar o arquivo para o plugin selecionado e registrar o status da importação, conforme o fluxo definido em `docs/arch/on-pluggable_formats.md`.
+Desenvolver um gerenciador de plugins e orquestrador de importação centralizado que coordene o processo de ingestão de arquivos de conversação. Este componente será responsável por escanear e selecionar automaticamente o plugin de formato apropriado (incluindo um plugin de fallback), passar o arquivo para o plugin selecionado e registrar o status da importação, conforme o fluxo definido em `On-Pluggable-Formats.md`.
 
 ## Escopo
 
 ### Incluído
-- Implementação de um **gerenciador de plugins** que escaneia e descobre todos os plugins de formato conhecidos (implementações da interface `Plugin` de `docs/arch/on-pluggable_formats.md`).
-- Desenvolvimento da **lógica de orquestração (`convert_file_to_markdowns` de `docs/arch/on-pluggable_formats.md`)** para:
+- Implementação de um **gerenciador de plugins** que escaneia e descobre todos os plugins de formato conhecidos (implementações da interface `Plugin` de `On-Pluggable-Formats.md`).
+- Desenvolvimento da **lógica de orquestração (`convert_file_to_markdowns` de `On-Pluggable-Formats.md`)** para:
     - Iterar sobre os plugins descobertos.
     - Executar o método `can_accept(raw_input)` de cada plugin para determinar qual plugin pode processar o arquivo.
     - Executar o método `convert(raw_input, input_path)` do *primeiro* plugin onde `can_accept()` retorna `true`.
 - Implementação de passagem do arquivo de entrada (`raw_input` e `input_path`) para o plugin selecionado.
 - Registro detalhado do **status de importação** para cada arquivo processado (sucesso, ignorado - ex: duplicata, erro - ex: falha de conversão), que será utilizado pela UI de importação (próxima tarefa de Sprint 8).
-- Suporte para o **plugin de fallback** (implementado em Sprint 2, conforme `docs/arch/idea-default_plugin_task.md`) quando nenhum plugin específico de formato aceita o arquivo. O orquestrador deve garantir que o fallback seja a última opção.
+- Suporte para o **plugin de fallback** (implementado em Sprint 2, conforme `Idea-default-plugin-task.md`) quando nenhum plugin específico de formato aceita o arquivo. O orquestrador deve garantir que o fallback seja a última opção.
 - Integração robusta com o sistema de plugins existente, garantindo que a interface `Plugin` (`can_accept`, `convert`) seja respeitada.
 - Documentação clara do processo de orquestração, da descoberta de plugins e de como estender o sistema com novos plugins.
 - Implementação de tratamento de erros e exceções durante o processo de seleção e conversão de plugins.
@@ -31,13 +31,13 @@ Desenvolver um gerenciador de plugins e orquestrador de importação centralizad
 - O arquivo de entrada é passado corretamente para o método `convert()` do plugin selecionado.
 - O status de importação (sucesso, ignorado, erro) é registrado adequadamente para cada arquivo processado.
 - O plugin de fallback é utilizado corretamente quando nenhum plugin específico aceita o arquivo.
-- A integração funciona robustamente com a interface `Plugin` existente (`docs/arch/on-pluggable_formats.md`).
+- A integração funciona robustamente com a interface `Plugin` existente (`On-Pluggable-Formats.md`).
 - A documentação clara do processo de orquestração e de como estender o sistema com novos plugins está disponível.
 - Testes automatizados demonstram a funcionalidade com diferentes tipos de arquivo (aceitos por plugins específicos, aceitos pelo fallback, e não aceitos por nenhum).
 
 ## Dependências
-- Sistema de plugins base e interface `Plugin` implementados (conforme `docs/arch/on-pluggable_formats.md`).
-- Pelo menos um plugin de fallback implementado e funcional (de Sprint 2, conforme `docs/arch/idea-default_plugin_task.md`).
+- Sistema de plugins base e interface `Plugin` implementados (conforme `On-Pluggable-Formats.md`).
+- Pelo menos um plugin de fallback implementado e funcional (de Sprint 2, conforme `Idea-default-plugin-task.md`).
 - Sistema de criação de arquivos Markdown Tier 1 (de Sprint 2), que será o consumidor final da saída do orquestrador.
 
 ## Entregáveis

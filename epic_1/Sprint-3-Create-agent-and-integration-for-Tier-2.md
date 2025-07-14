@@ -8,14 +8,14 @@ Desenvolver um agente inteligente e sua integração para gerar resumos Tier 2 a
 ### Incluído
 - Implementação do **Tier 2 Summary Agent** (`on-writing_vault_documents.md`) para gerar resumos a partir de grupos de `(:Claim)` e `(:Sentence)` nodes (`on-writing_vault_documents.md`, Retrieval Notes).
 - Desenvolvimento de lógica para incluir links de volta para os blocos Tier 1 originais, utilizando a sintaxe `^blk_id` (Obsidian block anchors) e `aclarai:id` (conforme `idea-creating_tier1_documents.md`).
-- Implementação da **escrita atômica para arquivos Markdown** (`docs/project/epic_1/sprint_plan.md` e `on-filehandle_conflicts.md`):
+- Implementação da **escrita atômica para arquivos Markdown** (`epic_1/Sprint-plan.md` e `on-filehandle_conflicts.md`):
     1. Escreve o conteúdo completo em um arquivo temporário (`.tmp`).
     2. Executa `fsync()` no arquivo temporário para garantir que os dados sejam gravados no disco.
     3. Renomeia atomicamente o arquivo temporário para o nome do arquivo final (substituindo o original).
 - Configuração de integração com o pipeline existente (recebendo grupos de claims/sentenças processados).
 - Documentação do processo de geração e formato dos resumos Tier 2 (`on-writing_vault_documents.md`).
 - Implementação de logging detalhado e rastreabilidade para o processo de geração de resumos.
-- Garantia de que cada bloco de resumo Tier 2 gerado inclua seus próprios marcadores <!-- aclarai:id=clm_<id> ver=N --> e ^clm_<id> para compatibilidade com o sistema de sincronização do vault (docs/arch/on-graph_vault_synchronization.md). (Note: clm_ is used for summary blocks in on-graph_vault_synchronization.md for Tier 2).
+- Garantia de que cada bloco de resumo Tier 2 gerado inclua seus próprios marcadores <!-- aclarai:id=clm_<id> ver=N --> e ^clm_<id> para compatibilidade com o sistema de sincronização do vault (On-Graph-Vault-Synchronization.md). (Note: clm_ is used for summary blocks in on-graph_vault_synchronization.md for Tier 2).
 
 ### Excluído
 - Vinculação de conceitos dentro dos resumos (será adicionada no Sprint 4).

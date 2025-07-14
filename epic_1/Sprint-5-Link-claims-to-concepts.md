@@ -24,7 +24,7 @@ Implementar um sistema para vincular `(:Claim)` nodes a `(:Concept)` nodes no gr
     - Utilizar a lógica de **escrita atômica para arquivos Markdown** (já implementada em Sprint 3, detalhada em `on-filehandle_conflicts.md`).
 - Documentação detalhada do sistema de vinculação e seu funcionamento.
 - Implementação de testes para verificar a correta vinculação e a robustez do processo.
-- Garantia de que, ao atualizar arquivos Markdown Tier 2, os marcadores aclarai:id e ver= existentes nos blocos modificados sejam preservados e que a propriedade ver= seja incrementada, para compatibilidade com o sistema de sincronização do vault (docs/arch/on-graph_vault_synchronization.md).
+- Garantia de que, ao atualizar arquivos Markdown Tier 2, os marcadores aclarai:id e ver= existentes nos blocos modificados sejam preservados e que a propriedade ver= seja incrementada, para compatibilidade com o sistema de sincronização do vault (On-Graph-Vault-Synchronization.md).
 
 ### Excluído
 - Interface de usuário para visualização ou gerenciamento de vinculações.
