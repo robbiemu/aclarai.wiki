@@ -34,7 +34,7 @@ Mejorar significativamente el `README.md` en la raíz del monorepo para que sirv
 -   El `README.md` raíz contiene las secciones de "Overview", "Technology Stack" y "Prerequisites".
 -   El `README.md` raíz incluye una insignia de versión funcional que lee desde `version.json`.
 -   El `README.md` raíz contiene placeholders claramente marcados para el futuro vídeo y podcast.
--   **El `README.md` raíz contiene una nueva sección que explica claramente cómo ejecutar los tests de integración y cuáles son sus requisitos.**
+-   El `README.md` raíz contiene una nueva sección que explica claramente cómo ejecutar los tests de integración y cuáles son sus requisitos.
 
 ## Dependencias (estas son particularmente las cosas en este EPIC que necesitan ser hechas)
 -   **Tarea: Crear un hook de pre-commit para automatizar la actualización de la versión:** La insignia de versión depende de la existencia del fichero `version.json`.
