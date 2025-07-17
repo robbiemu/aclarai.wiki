@@ -5,7 +5,6 @@
 **Goal:** To establish a single source of truth for the project's version, create foundational user-facing documentation, and automate the version badge in the `README.md`.
 
 **Tasks:**
-*   [] Set the `version` key in the root `pyproject.toml` to `"0.1.0"`.
 *   [] Create a shared utility in `shared/aclarai_shared/utils/version.py` that reads the version from `pyproject.toml`.
     *   The utility must reliably find the project root from any service subdirectory.
     *   It should expose a global constant `ACLARAI_VERSION` for easy import.
