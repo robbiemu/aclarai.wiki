@@ -16,6 +16,7 @@
 *   [] Update the root `README.md` 
     *   Include a clear project overview, a list of key technologies used, and system requirements for users.
     *   Update the `README.md` to use a `shields.io` badge that reads its version from the new `version.json` file.
+    *   Add a section on setting up and running integration tests.
     *   Create a placeholder in the readme for a video demonstration, to be filled in a future task.
     *   Create a placeholder in the readme for a NotebookLM-style podcast on architecture and ai choices in this project, to be filled in a future task.
 
