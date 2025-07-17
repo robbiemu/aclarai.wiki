@@ -63,6 +63,20 @@ To significantly improve the maintainability, security, and extensibility of the
 
 ---
 
+#### **Feature: Documentation**
+
+*   **Goal:** This project excels at technical documentation but lacks user documentation. We need to alleviate that.
+
+*   **User Stories:**
+    *   **As a user,** I want to be able to look at the readme and have a good sense of what this project is and is not.
+    *   **As a contributor,** I want to be able to look at the readme and see what skills I need and may make use of with this project, by listing the project dependencies.
+    *   **As a user,** I need a listing of requirements in the readme.
+    *   **As a user,** I want a guide that details usage.
+    *   **As a user,** I want a demonstration, such as a video showing its usage, so I can be well motivated to dig in and understand what is involved.
+    *   **As a researcher,** I want a podcast style discussion of how and why the agentic flows, vector stores and graph databases that were used.
+
+---
+
 #### **Feature: Advanced Import Connectors**
 
 *   **Goal:** To expand the data ingestion system to support direct imports from popular AI chat platforms.
