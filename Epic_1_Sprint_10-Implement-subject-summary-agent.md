@@ -21,7 +21,7 @@ Desenvolver e implementar um agente inteligente para gerar arquivos Markdown `[[
   - `min_concepts` e `max_concepts` para o tamanho do cluster.
   - `allow_web_search` (toggle).
   - `skip_if_incoherent` (toggle para evitar geração de assuntos sem coesão).
-- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`.
+- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`.
 - Integração com o sistema de clustering de conceitos (que fornecerá os clusters de entrada).
 - Documentação clara do processo, formato de saída e opções de configuração.
 - Implementação de testes para verificar a correta geração das páginas de assunto em diversos cenários.
@@ -45,12 +45,12 @@ Desenvolver e implementar um agente inteligente para gerar arquivos Markdown `[[
 - Testes automatizados demonstram a funcionalidade e robustez do agente, incluindo cenários de geração bem-sucedida, clusters incoerentes (se `skip_if_incoherent` ativado), e uso/não-uso da pesquisa web.
 
 ## Dependências
-- Sistema de clustering de conceitos implementado (`epic_1/Sprint-10-Implement-Concept-clustering-job.md`), fornecendo os clusters de conceitos como entrada.
-- Acesso ao Neo4j para consulta de `(:Concept)`, `(:Claim)` e `(:Summary)` nodes e seus relacionamentos (`epic_1/Sprint-3-Create-nodes-in-neo4j.md`, `epic_1/Sprint-5-Link-claims-to-concepts.md`).
+- Sistema de clustering de conceitos implementado (`Epic_1_Sprint_10-Implement-Concept-clustering-job.md`), fornecendo os clusters de conceitos como entrada.
+- Acesso ao Neo4j para consulta de `(:Concept)`, `(:Claim)` e `(:Summary)` nodes e seus relacionamentos (`Epic_1_Sprint_3-Create-nodes-in-neo4j.md`, `Epic_1_Sprint_5-Link-claims-to-concepts.md`).
 - Acesso à internet para pesquisa web (quando habilitado e configurado).
 - Acesso ao sistema de arquivos para criação de arquivos Markdown.
 - Definição clara do formato de páginas de assunto em `On-Writing-Vault-Documents.md` e `Design-Config-Panel.md`.
-- Lógica de escrita atômica para arquivos Markdown implementada (`epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`).
+- Lógica de escrita atômica para arquivos Markdown implementada (`Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md`).
 - Configuração de `model.subject_summary` disponível via `aclarai.config.yaml` (gerenciada pela UI de Sprint 10).
 
 ## Entregáveis

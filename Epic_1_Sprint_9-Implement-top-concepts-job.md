@@ -10,8 +10,8 @@ Desenvolver e implementar um job agendado para identificar e destacar os conceit
 - Desenvolvimento de lógica para selecionar os top N conceitos por pontuação de PageRank, onde N é configurável via `Design-Config-Panel.md` (Seção 4: "Concept Highlight & Summary Jobs", `top_concepts.count` ou `percent`).
 - Criação ou atualização do arquivo `Top Concepts.md` no vault, listando os conceitos selecionados, sua classificação (rank) e backlinks.
 - **Formatação do conteúdo de `Top Concepts.md`** para facilitar a navegação e a legibilidade, seguindo o padrão de "Trending Concepts Agent" em `On-Writing-Vault-Documents.md` (Seção "Trending Concepts Agent").
-- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em Sprint 3 (`epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`).
-- Integração com o sistema de agendamento do `aclarai-scheduler` (de Sprint 3), permitindo que o job seja configurado e executado automaticamente (conforme `Architecture.md` e `epic_1/Sprint-6-Add-configuration-controls.md`).
+- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em Sprint 3 (`Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`).
+- Integração com o sistema de agendamento do `aclarai-scheduler` (de Sprint 3), permitindo que o job seja configurado e executado automaticamente (conforme `Architecture.md` e `Epic_1_Sprint_6-Add-configuration-controls.md`).
 - Documentação clara do processo e configuração.
 - Implementação de testes para verificar o correto funcionamento e a qualidade da saída.
 - Garantia de que o arquivo Top Concepts.md gerado inclua seus próprios marcadores <!-- aclarai:id=file_<slug> ver=N --> (ou similar) para que o arquivo possa ser rastreado e sincronizado pelo sistema de vault (On-Graph-Vault-Synchronization.md). A granularidade de aclarai:id para itens de lista individuais pode ser considerada para futuras iterações, mas o arquivo como um todo deve ser rastreável.
@@ -28,10 +28,10 @@ Desenvolver e implementar um job agendado para identificar e destacar os conceit
 - O arquivo Top Concepts.md gerado inclui seus próprios marcadores aclarai:id e ver= para compatibilidade com o vault sync.
 
 ## Dependências
-- Neo4j configurado e populado com nós `(:Concept)` (criados em `epic_1/Sprint-5-Create-Update-Tier-3.md`).
-- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (de `epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`).
+- Neo4j configurado e populado com nós `(:Concept)` (criados em `Epic_1_Sprint_5-Create-Update-Tier-3.md`).
+- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (de `Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`).
 - Acesso ao sistema de arquivos para criação e atualização de arquivos Markdown.
-- Lógica de escrita atômica para arquivos Markdown implementada (de `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`).
+- Lógica de escrita atômica para arquivos Markdown implementada (de `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md`).
 - Definição da configuração para "Top Concepts" em `Design-Config-Panel.md`.
 
 ## Entregáveis

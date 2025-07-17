@@ -34,8 +34,8 @@ Desenvolver a interface de usuário (UI) do painel de configuração para os age
 - A interface é responsiva e acessível dentro dos padrões do Gradio.
 
 ## Dependências
-- Sistema de configuração base implementado, que lê/escreve o arquivo `aclarai.config.yaml` (`epic_1/Sprint-6-Implement-aclarais-core-config.md`).
-- Estrutura de UI em Gradio estabelecida (`epic_1/Sprint-1-Scaffold-aclarai-frontend.md`).
+- Sistema de configuração base implementado, que lê/escreve o arquivo `aclarai.config.yaml` (`Epic_1_Sprint_6-Implement-aclarais-core-config.md`).
+- Estrutura de UI em Gradio estabelecida (`Epic_1_Sprint_1-Scaffold-aclarai-frontend.md`).
 - Definição clara dos parâmetros configuráveis no documento de arquitetura principal: `Design-Config-Panel.md`.
 - Definição dos agentes que esta UI irá configurar: `On-Writing-Vault-Documents.md`.
 

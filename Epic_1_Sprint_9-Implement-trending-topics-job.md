@@ -6,13 +6,13 @@ Desenvolver e implementar um job agendado para identificar e destacar os conceit
 ## Escopo
 
 ### Incluído
-- Implementação de um job agendado (utilizando o `aclarai-scheduler` de `epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`) para rastrear timestamps de criação das arestas `SUPPORTS_CONCEPT` e `MENTIONS_CONCEPT` (definidas em `On-Linking-Claims-To-Concepts.md`) conectadas aos nós `(:Concept)` (definidos em `On-Concepts.md`).
+- Implementação de um job agendado (utilizando o `aclarai-scheduler` de `Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`) para rastrear timestamps de criação das arestas `SUPPORTS_CONCEPT` e `MENTIONS_CONCEPT` (definidas em `On-Linking-Claims-To-Concepts.md`) conectadas aos nós `(:Concept)` (definidos em `On-Concepts.md`).
 - Desenvolvimento de lógica para calcular **deltas de menção por conceito** em um período configurável (e.g., os últimos `window_days` como definido em `Design-Config-Panel.md`, Seção 4: "Concept Highlight & Summary Jobs", `trending_topics.window_days`). Isso envolverá comparar a frequência de menções no período recente com um período base anterior.
 - Determinação dos "top changed concepts" (conceitos mais alterados) com base nesses deltas, respeitando os parâmetros `count`, `percent`, e `min_mentions` configuráveis em `design_config_panel.md`.
 - Criação ou atualização do arquivo `Trending Topics - <date>.md` no vault, com a data dinâmica no nome do arquivo (conforme `target_file` em `design_config_panel.md`).
 - **Formatação do conteúdo de `Trending Topics - <date>.md`** para facilitar a navegação e a legibilidade, seguindo o padrão de "Trending Concepts Agent" em `on-writing_vault_documents.md` (Seção "Trending Concepts Agent"). Isso incluirá o nome do conceito, métricas de crescimento (percentual e/ou absoluto) e backlinks `[[wikilink]]` para as páginas de conceito correspondentes.
-- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em Sprint 3 (`epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`).
-- Integração com o sistema de agendamento do `aclarai-scheduler` (de Sprint 3), permitindo que o job seja configurado e executado automaticamente (conforme `Architecture.md` e `epic_1/Sprint-6-Add-configuration-controls.md`).
+- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em Sprint 3 (`Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`).
+- Integração com o sistema de agendamento do `aclarai-scheduler` (de Sprint 3), permitindo que o job seja configurado e executado automaticamente (conforme `Architecture.md` e `Epic_1_Sprint_6-Add-configuration-controls.md`).
 - Documentação clara do processo e configuração.
 - Implementação de testes para verificar o correto funcionamento e a qualidade da saída.
 - Garantia de que o arquivo Trending Topics - <date>.md gerado inclua seus próprios marcadores <!-- aclarai:id=file_<slug> ver=N --> (ou similar) para que o arquivo possa ser rastreado e sincronizado pelo sistema de vault (On-Graph-Vault-Synchronization.md). A granularidade de aclarai:id para itens de lista individuais pode ser considerada para futuras iterações, mas o arquivo como um todo deve ser rastreável.
@@ -37,10 +37,10 @@ Desenvolver e implementar um job agendado para identificar e destacar os conceit
 - O arquivo Trending Topics - <date>.md gerado inclui seus próprios marcadores aclarai:id e ver= para compatibilidade com o vault sync.
 
 ## Dependências
-- Neo4j configurado e populado com nós `(:Concept)` (criados em `epic_1/Sprint-5-Create-Update-Tier-3.md`) e arestas `SUPPORTS_CONCEPT` e `MENTIONS_CONCEPT` (criadas em `epic_1/Sprint-5-Link-claims-to-concepts.md`).
-- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (de `epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`).
+- Neo4j configurado e populado com nós `(:Concept)` (criados em `Epic_1_Sprint_5-Create-Update-Tier-3.md`) e arestas `SUPPORTS_CONCEPT` e `MENTIONS_CONCEPT` (criadas em `Epic_1_Sprint_5-Link-claims-to-concepts.md`).
+- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (de `Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`).
 - Acesso ao sistema de arquivos para criação e atualização de arquivos Markdown.
-- Lógica de escrita atômica para arquivos Markdown implementada (de `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`).
+- Lógica de escrita atômica para arquivos Markdown implementada (de `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md`).
 - Definição da configuração para "Trending Topics" em `Design-Config-Panel.md`.
 
 ## Entregáveis

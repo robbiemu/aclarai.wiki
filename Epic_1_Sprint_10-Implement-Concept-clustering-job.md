@@ -1,19 +1,19 @@
 # Tarefa: Implementar Concept Clustering Job
 
 ## Descrição
-Desenvolver e implementar um job agendado para agrupar `(:Concept)` nodes relacionados em clusters temáticos. Este processo utilizará o **índice HNSW de embeddings de conceitos** (`On-Concepts.md`, `On-Vector-Stores.md` e `epic_1/Sprint-4-hnswlib.md`) para identificar similaridades semânticas e formar grupos coerentes. Estes clusters serão a base para a posterior geração de páginas de assunto (`On-Writing-Vault-Documents.md`, Seção "Subject Summary Agent"), contribuindo para as user stories de "Subject Pages" em `Product-Definition.md`.
+Desenvolver e implementar um job agendado para agrupar `(:Concept)` nodes relacionados em clusters temáticos. Este processo utilizará o **índice HNSW de embeddings de conceitos** (`On-Concepts.md`, `On-Vector-Stores.md` e `Epic_1_Sprint_4-hnswlib.md`) para identificar similaridades semânticas e formar grupos coerentes. Estes clusters serão a base para a posterior geração de páginas de assunto (`On-Writing-Vault-Documents.md`, Seção "Subject Summary Agent"), contribuindo para as user stories de "Subject Pages" em `Product-Definition.md`.
 
 ## Escopo
 
 ### Incluído
-- Implementação de um job (executado pelo `aclarai-scheduler` de `epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`) para agrupar conceitos relacionados.
-- Desenvolvimento de um algoritmo de agrupamento que utilize os vetores do **índice HNSW de embeddings de conceitos** (`On-Concepts.md`, seção "Concept Vector Index" e `epic_1/Sprint-4-hnswlib.md`) para formar clusters temáticos baseados em similaridade semântica. Os vetores de entrada serão provenientes do `concepts` vector store (`On-Vector-Stores.md`).
+- Implementação de um job (executado pelo `aclarai-scheduler` de `Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`) para agrupar conceitos relacionados.
+- Desenvolvimento de um algoritmo de agrupamento que utilize os vetores do **índice HNSW de embeddings de conceitos** (`On-Concepts.md`, seção "Concept Vector Index" e `Epic_1_Sprint_4-hnswlib.md`) para formar clusters temáticos baseados em similaridade semântica. Os vetores de entrada serão provenientes do `concepts` vector store (`On-Vector-Stores.md`).
 - Implementação de filtros para os clusters formados, incluindo:
     - **Tamanho mínimo de cluster** (`min_concepts`): filtrando grupos que contenham menos que um número configurável de conceitos, conforme `Design-Config-Panel.md` (Seção 4, `subject_summaries`).
     - **Limiar de similaridade** (`similarity_threshold`): utilizando um limiar de distância de cosseno (ou métrica equivalente) para determinar a coesão interna dos clusters, conforme `Design-Config-Panel.md` (Seção 4, `subject_summaries`).
     - **Tamanho máximo de cluster** (`max_concepts`): limitando o número de conceitos por grupo para evitar clusters excessivamente grandes, conforme `Design-Config-Panel.md` (Seção 4, `subject_summaries`).
-- Armazenamento em cache das atribuições de grupo (qual conceito pertence a qual cluster) para uso posterior pelo **Agente de Resumo de Assunto** (`epic_1/Sprint-10-Implement-subject-summary-agent.md`). Este cache pode ser em memória ou em um armazenamento persistente leve.
-- Integração do job com o `aclarai-scheduler`, permitindo sua configuração e agendamento via `aclarai.config.yaml` e a UI, conforme `epic_1/Sprint-6-Add-configuration-controls.md`.
+- Armazenamento em cache das atribuições de grupo (qual conceito pertence a qual cluster) para uso posterior pelo **Agente de Resumo de Assunto** (`Epic_1_Sprint_10-Implement-subject-summary-agent.md`). Este cache pode ser em memória ou em um armazenamento persistente leve.
+- Integração do job com o `aclarai-scheduler`, permitindo sua configuração e agendamento via `aclarai.config.yaml` e a UI, conforme `Epic_1_Sprint_6-Add-configuration-controls.md`.
 - Documentação clara do processo de clustering, da escolha do algoritmo e da configuração.
 - Implementação de testes para verificar a correta formação de clusters e a aplicação dos filtros.
 
@@ -28,14 +28,14 @@ Desenvolver e implementar um job agendado para agrupar `(:Concept)` nodes relaci
 - Os clusters formados são semanticamente coerentes e temáticos, refletindo as similaridades entre os `(:Concept)` nodes (`On-Concepts.md`).
 - Os filtros por tamanho mínimo de cluster (`min_concepts`), tamanho máximo de cluster (`max_concepts`) e limiar de similaridade (`similarity_threshold`) funcionam adequadamente, conforme configurado em `aclarai.config.yaml` (`Design-Config-Panel.md`).
 - As atribuições de grupo (mapeamento `concept_id` para `cluster_id`) são armazenadas em cache de forma acessível para uso posterior pelo Agente de Resumo de Assunto.
-- A integração com o `aclarai-scheduler` (`epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`) funciona corretamente, permitindo que o job seja agendado e executado.
+- A integração com o `aclarai-scheduler` (`Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`) funciona corretamente, permitindo que o job seja agendado e executado.
 - A documentação clara do processo de clustering e configuração está disponível no repositório.
 - Testes automatizados demonstram a funcionalidade e robustez do job, cobrindo a correta formação de clusters e a aplicação dos filtros.
 
 ## Dependências
-- **Índice HNSW de embeddings de conceitos** (`On-Concepts.md`, `On-Vector-Stores.md`) implementado e populado com os vetores dos `(:Concept)` nodes (`epic_1/Sprint-4-hnswlib.md`).
-- `(:Concept)` nodes existentes no Neo4j, com embeddings atualizados (`epic_1/Sprint-5-Create-Update-Tier-3.md` e `epic_1/Sprint-5-Refresh-embeddings.md`).
-- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (`epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`).
+- **Índice HNSW de embeddings de conceitos** (`On-Concepts.md`, `On-Vector-Stores.md`) implementado e populado com os vetores dos `(:Concept)` nodes (`Epic_1_Sprint_4-hnswlib.md`).
+- `(:Concept)` nodes existentes no Neo4j, com embeddings atualizados (`Epic_1_Sprint_5-Create-Update-Tier-3.md` e `Epic_1_Sprint_5-Refresh-embeddings.md`).
+- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (`Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`).
 - Configuração clara dos parâmetros de clustering em `settings/aclarai.config.yaml` (`Design-Config-Panel.md`).
 
 ## Entregáveis

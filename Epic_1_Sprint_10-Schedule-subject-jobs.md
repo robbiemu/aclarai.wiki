@@ -7,9 +7,9 @@ Implementar o agendamento dos jobs de clusterização de conceitos (`subject_gro
 
 ### Incluído
 - Adição dos jobs `subject_group_refresh` (para clusterização de conceitos) e `subject_summary_agent` (para geração de páginas `[[Subject:XYZ]]`) ao agendador (`aclarai-scheduler`).
-- Configuração de periodicidade e horários de execução para ambos os jobs, utilizando o `aclarai-scheduler` (de `epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`) e respeitando as configurações de `cron` e `enabled/manual_only` definidas em `Design-Config-Panel.md` (Seção 5: "Automation & Scheduler Control") e gerenciadas pela tarefa de Sprint 6 "Adicionar Controles de Configuração para Jobs Agendados".
-- Implementação de suporte ao **toggle de pausa global** (`.aclarai_pause` ou UI switch) para ambos os jobs, garantindo que eles não sejam executados quando a automação estiver pausada, conforme `epic_1/Sprint-6-Pause-automation.md`.
-- Garantia de que a saída do `subject_summary_agent` (os arquivos Markdown `[[Subject:XYZ]]` gerados) utilize a **escrita atômica** (`.tmp` → `fsync` → `rename`), conforme implementado em `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md` e detalhado em `On-Filehandle-Conflicts.md`.
+- Configuração de periodicidade e horários de execução para ambos os jobs, utilizando o `aclarai-scheduler` (de `Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`) e respeitando as configurações de `cron` e `enabled/manual_only` definidas em `Design-Config-Panel.md` (Seção 5: "Automation & Scheduler Control") e gerenciadas pela tarefa de Sprint 6 "Adicionar Controles de Configuração para Jobs Agendados".
+- Implementação de suporte ao **toggle de pausa global** (`.aclarai_pause` ou UI switch) para ambos os jobs, garantindo que eles não sejam executados quando a automação estiver pausada, conforme `Epic_1_Sprint_6-Pause-automation.md`.
+- Garantia de que a saída do `subject_summary_agent` (os arquivos Markdown `[[Subject:XYZ]]` gerados) utilize a **escrita atômica** (`.tmp` → `fsync` → `rename`), conforme implementado em `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md` e detalhado em `On-Filehandle-Conflicts.md`.
 - Configuração para garantir que a saída dos jobs de assunto suporte a **sincronização de vault**, o que implica que os arquivos Markdown gerados conterão os marcadores `aclarai:id` e `ver=` (conforme `On-Graph-Vault-Synchronization.md`) para que o `vault-watcher` (de Sprint 4) e o `block_syncing_loop` (de Sprint 4) possam detectar e processar as alterações.
 - Documentação clara do processo de agendamento e configuração desses jobs.
 - Implementação de testes para verificar o correto agendamento e execução dos jobs sob diferentes configurações e estados de pausa.
@@ -32,12 +32,12 @@ Implementar o agendamento dos jobs de clusterização de conceitos (`subject_gro
 - Testes demonstram a funcionalidade e robustez do agendamento, incluindo cenários de execução programada, de acordo com as configurações, e respeitando o estado de pausa.
 
 ## Dependências
-- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (`epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`).
-- Job de clusterização de conceitos (`subject_group_refresh`) implementado (`epic_1/Sprint-10-Implement-Concept-clustering-job.md`).
-- Job de geração de resumos de assunto (`subject_summary_agent`) implementado (`epic_1/Sprint-10-Implement-subject-summary-agent.md`).
-- Sistema de escrita atômica implementado (`epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`).
+- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (`Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`).
+- Job de clusterização de conceitos (`subject_group_refresh`) implementado (`Epic_1_Sprint_10-Implement-Concept-clustering-job.md`).
+- Job de geração de resumos de assunto (`subject_summary_agent`) implementado (`Epic_1_Sprint_10-Implement-subject-summary-agent.md`).
+- Sistema de escrita atômica implementado (`Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md`).
 - Sistema de sincronização de vault (`vault-watcher` e `block_syncing_loop` de Sprint 4) implementado e funcional.
-- Sistema de configuração de jobs (`epic_1/Sprint-6-Add-configuration-controls.md`) e de pausa global (`epic_1/Sprint-6-Pause-automation.md`) implementados.
+- Sistema de configuração de jobs (`Epic_1_Sprint_6-Add-configuration-controls.md`) e de pausa global (`Epic_1_Sprint_6-Pause-automation.md`) implementados.
 
 ## Entregáveis
 - Código-fonte da configuração de agendamento para os jobs de assunto (dentro do serviço `aclarai-scheduler`).

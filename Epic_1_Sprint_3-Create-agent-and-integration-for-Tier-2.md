@@ -8,7 +8,7 @@ Desenvolver um agente inteligente e sua integração para gerar resumos Tier 2 a
 ### Incluído
 - Implementação do **Tier 2 Summary Agent** (`on-writing_vault_documents.md`) para gerar resumos a partir de grupos de `(:Claim)` e `(:Sentence)` nodes (`on-writing_vault_documents.md`, Retrieval Notes).
 - Desenvolvimento de lógica para incluir links de volta para os blocos Tier 1 originais, utilizando a sintaxe `^blk_id` (Obsidian block anchors) e `aclarai:id` (conforme `idea-creating_tier1_documents.md`).
-- Implementação da **escrita atômica para arquivos Markdown** (`epic_1/Sprint-plan.md` e `on-filehandle_conflicts.md`):
+- Implementação da **escrita atômica para arquivos Markdown** (`Epic_1_Sprint_plan.md` e `on-filehandle_conflicts.md`):
     1. Escreve o conteúdo completo em um arquivo temporário (`.tmp`).
     2. Executa `fsync()` no arquivo temporário para garantir que os dados sejam gravados no disco.
     3. Renomeia atomicamente o arquivo temporário para o nome do arquivo final (substituindo o original).

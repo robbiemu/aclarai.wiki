@@ -7,8 +7,8 @@ Implementar o agendamento dos jobs de destaque de conceito (`concept_highlight_r
 
 ### Incluído
 - Adição dos jobs `concept_highlight_refresh` (que engloba a geração de `Top Concepts.md` e `Trending Topics - <date>.md` implementada nas tarefas "Implementar Job de Top Concepts" e "Implementar Job de Trending Topics" deste Sprint 9) e `concept_summary_refresh` (implementado na tarefa "Implementar Agente de Resumo de Conceito" deste Sprint 9) ao agendador.
-- Configuração de periodicidade e horários de execução para esses jobs, utilizando o `aclarai-scheduler` (de `epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`) e respeitando as configurações de `cron` e `enabled/manual_only` definidas em `Design-Config-Panel.md` (Seção 5: "Automation & Scheduler Control") e gerenciadas pela tarefa de Sprint 6 "Adicionar Controles de Configuração para Jobs Agendados".
-- Implementação de garantias de que a saída desses jobs (os arquivos Markdown gerados) utilize a **escrita atômica** (`.tmp` → `fsync` → `rename`), conforme implementado em `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md` e detalhado em `On-Filehandle-Conflicts.md`).
+- Configuração de periodicidade e horários de execução para esses jobs, utilizando o `aclarai-scheduler` (de `Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`) e respeitando as configurações de `cron` e `enabled/manual_only` definidas em `Design-Config-Panel.md` (Seção 5: "Automation & Scheduler Control") e gerenciadas pela tarefa de Sprint 6 "Adicionar Controles de Configuração para Jobs Agendados".
+- Implementação de garantias de que a saída desses jobs (os arquivos Markdown gerados) utilize a **escrita atômica** (`.tmp` → `fsync` → `rename`), conforme implementado em `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md` e detalhado em `On-Filehandle-Conflicts.md`).
 - Configuração para garantir que a saída dos jobs de destaque e conceito suporte a **sincronização de vault**, o que implica que os arquivos Markdown gerados conterão os marcadores `aclarai:id` e `ver=` (conforme `On-Graph-Vault-Synchronization.md`) para que o `vault-watcher` (de Sprint 4) e o `block_syncing_loop` (de Sprint 4) possam detectar e processar as alterações.
 - Implementação de logging detalhado para o início, término, e resultado da execução de cada job, incluindo quaisquer erros ou avisos.
 - Documentação clara do processo de agendamento e configuração desses jobs.
@@ -31,11 +31,11 @@ Implementar o agendamento dos jobs de destaque de conceito (`concept_highlight_r
 - Testes demonstram a funcionalidade e robustez do agendamento, incluindo cenários de execução programada e de acordo com as configurações.
 
 ## Dependências
-- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (de `epic_1/Sprint-3-Bootstrap-scheduler-and-vault-sync-job.md`).
+- Sistema de agendamento (`aclarai-scheduler` com `APScheduler`) implementado e funcional (de `Epic_1_Sprint_3-Bootstrap-scheduler-and-vault-sync-job.md`).
 - Jobs `concept_highlight_refresh` (implementado nas tarefas "Implementar Job de Top Concepts" e "Implementar Job de Trending Topics" deste Sprint 9) e `concept_summary_refresh` (implementado na tarefa "Implementar Agente de Resumo de Conceito" deste Sprint 9) implementados.
-- Sistema de escrita atômica implementado (de `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`).
+- Sistema de escrita atômica implementado (de `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md`).
 - Sistema de sincronização de vault (`vault-watcher` e `block_syncing_loop` de Sprint 4) implementado e funcional.
-- Sistema de configuração de jobs (`epic_1/Sprint-6-Add-configuration-controls.md`) implementado.
+- Sistema de configuração de jobs (`Epic_1_Sprint_6-Add-configuration-controls.md`) implementado.
 
 ## Entregáveis
 - Código-fonte da configuração de agendamento para os jobs de destaque e conceito (dentro do serviço `aclarai-scheduler`).

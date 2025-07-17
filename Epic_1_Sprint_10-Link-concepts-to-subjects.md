@@ -8,7 +8,7 @@ Implementar um sistema para vincular `(:Concept)` nodes às suas respectivas pá
 ### Incluído
 - Implementação de um sistema para identificar a qual assunto (ou assuntos) cada `(:Concept)` node pertence, utilizando os resultados do sistema de clustering de conceitos.
 - Desenvolvimento de lógica para **adicionar links de rodapé** em cada arquivo Markdown `[[Concept]]` para sua(s) página(s) de assunto correspondente(s). O formato e a localização desses links devem ser consistentes com o design de `On-Writing-Vault-Documents.md` (e.g., uma nova seção "Part Of Subjects").
-- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`, para garantir a segurança e integridade dos arquivos `[[Concept]]` durante a atualização.
+- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`, para garantir a segurança e integridade dos arquivos `[[Concept]]` durante a atualização.
 - **Garantia de que os arquivos `[[Concept]]` modificados mantenham seus marcadores `aclarai:id` e `ver=`** e que o `ver=` seja incrementado, para compatibilidade com o sistema de sincronização do vault (`On-Graph-Vault-Synchronization.md`).
 - Implementação **opcional** de atualização do grafo com arestas `(:Concept)-[:PART_OF]->(:Subject)` no Neo4j, modelando explicitamente essa relação de pertencimento.
 - Integração com o sistema de clustering de conceitos (que fornece os grupos de conceitos) e com o sistema de geração de páginas de assunto (que cria os `[[Subject:XYZ]]` files).
@@ -34,11 +34,11 @@ Implementar um sistema para vincular `(:Concept)` nodes às suas respectivas pá
 - Testes automatizados demonstram a funcionalidade e robustez da vinculação, incluindo cenários de conceitos pertencentes a múltiplos assuntos.
 
 ## Dependências
-- Sistema de clustering de conceitos implementado (`epic_1/Sprint-10-Implement-Concept-clustering-job.md`), fornecendo os mapeamentos de conceito para cluster/assunto.
-- Sistema de geração de páginas de assunto implementado (`epic_1/Sprint-10-Implement-subject-summary-agent.md`), garantindo que as páginas `[[Subject:XYZ]]` existam.
+- Sistema de clustering de conceitos implementado (`Epic_1_Sprint_10-Implement-Concept-clustering-job.md`), fornecendo os mapeamentos de conceito para cluster/assunto.
+- Sistema de geração de páginas de assunto implementado (`Epic_1_Sprint_10-Implement-subject-summary-agent.md`), garantindo que as páginas `[[Subject:XYZ]]` existam.
 - Neo4j configurado e populado com `(:Concept)` e `(:Subject)` nodes (os `(:Subject)` nodes são criados pelo `Subject Summary Agent`).
 - Acesso ao sistema de arquivos para leitura e atualização de arquivos Markdown `[[Concept]]`.
-- Lógica de escrita atômica para arquivos Markdown implementada (`epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`).
+- Lógica de escrita atômica para arquivos Markdown implementada (`Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md`).
 
 ## Entregáveis
 - Código-fonte do sistema de vinculação de conceitos a assuntos (dentro do serviço `aclarai-core` ou `scheduler`).

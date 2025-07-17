@@ -14,7 +14,7 @@ Desenvolver e implementar um agente inteligente para gerar arquivos Markdown `[[
     - Seção "See Also" com conceitos relacionados
     (Esta estrutura segue `on-writing_vault_documents.md`).
 - Implementação de critérios para pular conceitos com links de claim insuficientes, conforme a configuração `skip_if_no_claims` em `Design-Config-Panel.md` (Seção 4: "Concept Summary Agent").
-- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em Sprint 3 (`epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`).
+- **Utilização da lógica de escrita atômica para arquivos Markdown** (`.tmp` → `fsync` → `rename`) implementada em Sprint 3 (`Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md` e detalhada em `On-Filehandle-Conflicts.md`).
 - Integração com o grafo de conhecimento (Neo4j) e sistema de arquivos para leitura de dados e escrita de arquivos.
 - Documentação clara do processo e formato de saída.
 - Implementação de testes para verificar a correta geração das páginas de conceito.
@@ -37,11 +37,11 @@ Desenvolver e implementar um agente inteligente para gerar arquivos Markdown `[[
 - Testes demonstram funcionalidade e robustez do agente.
 
 ## Dependências
-- Grafo de conhecimento com nós `(:Concept)` (criados em `epic_1/Sprint-5-Create-Update-Tier-3.md`), `(:Claim)` (de `epic_1/Sprint-3-Create-nodes-in-neo4j.md`), `(:Summary)` (de `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`) e seus relacionamentos (e.g., `SUPPORTS_CONCEPT`, `MENTIONS_CONCEPT` de `epic_1/Sprint-5-Link-claims-to-concepts.md`).
-- Sistema de embeddings para identificação de conceitos relacionados e recuperação de enunciados (o `utterances` vector store de `epic_1/Sprint-2-Embed-utterance-chunks.md` e o `concepts` vector store de `epic_1/Sprint-4-hnswlib.md`).
+- Grafo de conhecimento com nós `(:Concept)` (criados em `Epic_1_Sprint_5-Create-Update-Tier-3.md`), `(:Claim)` (de `Epic_1_Sprint_3-Create-nodes-in-neo4j.md`), `(:Summary)` (de `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md`) e seus relacionamentos (e.g., `SUPPORTS_CONCEPT`, `MENTIONS_CONCEPT` de `Epic_1_Sprint_5-Link-claims-to-concepts.md`).
+- Sistema de embeddings para identificação de conceitos relacionados e recuperação de enunciados (o `utterances` vector store de `Epic_1_Sprint_2-Embed-utterance-chunks.md` e o `concepts` vector store de `Epic_1_Sprint_4-hnswlib.md`).
 - Acesso ao sistema de arquivos para criação de arquivos Markdown.
 - Definição clara do formato de páginas de conceito (em `on-writing_vault_documents.md` e `design_config_panel.md`).
-- Lógica de escrita atômica para arquivos Markdown implementada (de `epic_1/Sprint-3-Create-agent-and-integration-for-Tier-2.md`).
+- Lógica de escrita atômica para arquivos Markdown implementada (de `Epic_1_Sprint_3-Create-agent-and-integration-for-Tier-2.md`).
 
 ## Entregáveis
 - Código-fonte do agente de resumo de conceito (dentro do serviço `aclarai-core` ou `scheduler`).
