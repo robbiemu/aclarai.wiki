@@ -38,6 +38,10 @@
     *   The plugin's `can_accept()` method should detect either format.
     *   The `convert()` method must contain internal logic to route the input to the correct parser (`.json` or `.txt`) based on its structure.
     *   The `.txt` parser must correctly handle `### SPEAKER` headers and ignore `<details>` blocks containing agent thoughts.
+*   [] Implement a plugin for Google AI Studio conversation files.
+    *   The plugin's `can_accept()` method must reliably identify the Google AI Studio `.json` format by checking for top-level keys like `runSettings` and `chunkedPrompt`.
+    *   The `convert()` method must parse the message history from the `chunkedPrompt.chunks` array, correctly mapping `user` and `model` roles.
+    *   Since the format lacks a top-level conversation ID, the plugin must generate a stable `source_id` for the `plugin_metadata` by hashing the file's content.
 *   [] Implement a Google Drive connector for Google AI Studio.
     *   This will be the only new import method that is not file-based.
     *   Implement the OAuth2 flow to allow users to securely grant access to their Google Drive.
