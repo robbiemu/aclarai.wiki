@@ -45,6 +45,7 @@ Esta tarea debe seguir los patrones de desarrollo y registro descritos en la gu�
     -   Validar que `can_accept()` y `convert()` funcionen como se espera, y que el `conversation_id` se extraiga y almacene correctamente en el `plugin_metadata`.
 
 ### Excluido
+-   Archivos Adjuntos (ahorita)
 -   La modificación de la dataclass `MarkdownOutput` o del `Tier1ImportSystem`. Se utilizará la infraestructura existente.
 -   La implementación de la importación de ficheros ZIP; el plugin operará sobre el fichero `conversations.json` ya extraído.
 -   La creación de una interfaz de usuario específica; se utilizará el panel de importación existente.
