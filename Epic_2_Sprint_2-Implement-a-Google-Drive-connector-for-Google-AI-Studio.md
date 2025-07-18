@@ -1,61 +1,52 @@
 # Tarea: Implementar un conector de Google Drive para Google AI Studio
 
 ## Descripción
-Desarrollar una nueva funcionalidad de importación que permita a los usuarios conectar su cuenta de Google Drive y importar directamente conversaciones desde la carpeta "AI Studio". Esta tarea implica la creación de un flujo de autenticación OAuth2 adaptado a Gradio, la interacción con la API de Google Drive y la implementación de un nuevo plugin específico para parsear el formato de conversación de Google AI Studio.
+Desarrollar la lógica de backend y el plugin necesarios para importar conversaciones desde la carpeta "AI Studio" de Google Drive. Esta tarea se centra en la creación de un conector reutilizable que maneje la autenticación OAuth2 y la interacción con la API de Google Drive, así como un plugin para parsear el formato de conversación específico de Google AI Studio.
 
 ## Recursos de Referencia
 -   **Guía del Sistema de Plugins (`docs/guides/plugin_system_guide.md`):** El nuevo plugin debe seguir los patrones de desarrollo y registro descritos en esta guía.
--   **Documentación del Panel de Importación (`docs/components/gradio_import_panel.md`):** La nueva funcionalidad de UI debe integrarse de manera coherente con el diseño y la arquitectura del panel existente.
 -   **Documentación de la API de Google Drive para Python:** [Google Drive API Python Quickstart](https://developers.google.com/drive/api/quickstart/python)
 
 ## Alcance
 
 ### Incluido
--   **Componente de Interfaz de Usuario (UI):**
-    -   Añadir un nuevo botón "Importar desde Google Drive" en el `Import Panel`, junto al botón existente de "Process File".
-    -   Implementar un flujo de autenticación en dos pasos dentro de la UI de Gradio:
-        1.  Al hacer clic en el botón, la UI se actualizará para mostrar un enlace de autorización y un campo de texto para un código.
-        2.  Un segundo botón "Verificar Código" procesará el código pegado por el usuario.
--   **Lógica del Conector de Backend:**
-    -   Implementar el flujo de autenticación OAuth2 para obtener y almacenar de forma segura un `token.json`.
-    -   Utilizar la API de Google Drive para buscar y descargar ficheros `.json` de la carpeta "AI Studio".
-    -   Pasar el contenido de cada fichero descargado al `ImportOrchestrator` para que sea procesado.
+-   **Creación del Conector de Backend:**
+    -   Crear una nueva clase o módulo, por ejemplo, `GoogleDriveConnector` en `shared/aclarai_shared/connectors/`.
+    -   Implementar la lógica para el flujo de autenticación OAuth2. El conector debe exponer métodos claros para:
+        1.  Generar una URL de autorización (`get_authorization_url()`).
+        2.  Recibir un código de autorización y intercambiarlo por un token, guardando `token.json` (`exchange_code_for_token(code: str)`).
+    -   Implementar un método para buscar y descargar ficheros `.json` de la carpeta "AI Studio" (`fetch_ai_studio_conversations()`).
+    -   Este conector debe ser agnóstico a la UI y estar diseñado para ser llamado por cualquier servicio (en este caso, el servicio de UI).
 -   **Nuevo Plugin para Google AI Studio:**
-    -   Crear un nuevo plugin `GoogleAIStudioPlugin` en `shared/aclarai_shared/plugins/`.
+    -   Crear un nuevo fichero de plugin: `shared/aclarai_shared/plugins/google_ai_studio_plugin.py`.
     -   **`can_accept()`:** Debe identificar de manera fiable la estructura JSON de una exportación de Google AI Studio.
     -   **`convert()`:** Debe parsear la conversación y extraer el `id` de la conversación para el `plugin_metadata`.
+-   **Integración con el `ImportOrchestrator`:**
+    -   Asegurar que el conector, después de descargar el contenido de un fichero, pueda pasarlo al `ImportOrchestrator` para que el nuevo plugin lo procese.
 -   **Registro del Plugin y Dependencias:**
-    -   Registrar el nuevo plugin en `shared/pyproject.toml` a través de `entry_points`.
+    -   Registrar el nuevo `GoogleAIStudioPlugin` en `shared/pyproject.toml` a través de `entry_points`.
     -   Añadir las librerías cliente de la API de Google al `pyproject.toml` raíz.
--   **Actualización de la Documentación:**
-    -   **Actualizar el fichero `docs/components/gradio_import_panel.md`** para documentar la nueva funcionalidad de importación desde Google Drive, incluyendo el nuevo botón y el flujo de autenticación.
 
 ### Excluido
--   La importación desde otros servicios de Google (e.g., Google Docs, Sheets).
--   Una interfaz de usuario para navegar por Google Drive dentro de la aplicación.
+-   **La implementación de la interfaz de usuario (UI) en Gradio.** Esta tarea se limita a crear la lógica de backend. La integración de esta lógica en el `Import Panel` (añadir el botón, manejar el flujo de UI de dos pasos, etc.) se realizará en la tarea separada: "Update the Gradio Import Panel to support Google Drive".
 -   La sincronización en tiempo real o el uso de webhooks.
--   Modificaciones al sistema de subida de ficheros existente; el nuevo botón iniciará un flujo separado.
 -   El manejo de `attachments` o ficheros adjuntos.
 
 ## Criterios de Aceptación
--   Un nuevo botón "Importar desde Google Drive" está visible en el `Import Panel`.
--   Al hacer clic, la UI muestra correctamente el enlace de autorización y el campo para el código.
--   Tras pegar un código válido y hacer clic en "Verificar Código", el sistema obtiene un token y procede a la importación.
--   El sistema encuentra y procesa los ficheros de conversación de la carpeta "AI Studio".
--   El `GoogleAIStudioPlugin` es seleccionado automáticamente para el contenido descargado.
--   Las conversaciones importadas se guardan correctamente como ficheros Tier 1 en el vault y aparecen en la cola de importación de la UI.
--   **El documento `docs/components/gradio_import_panel.md` ha sido actualizado para reflejar los nuevos cambios en la UI.**
+-   La clase `GoogleDriveConnector` está implementada y expone métodos funcionales para la autenticación y la descarga de ficheros.
+-   El nuevo plugin `GoogleAIStudioPlugin` está implementado y registrado correctamente.
+-   El `ImportOrchestrator` procesa correctamente el contenido de los ficheros descargados de Google Drive cuando se le pasa.
+-   Existen tests unitarios para el conector y el plugin que validan su lógica de forma aislada, sin depender de la UI.
 
 ## Dependencias (estas son particularmente las cosas en este EPIC que necesitan ser hechas)
--   Ninguna. Esta tarea es autocontenida y se basa en la arquitectura del sistema de plugins existente.
+-   Ninguna. Esta tarea es autocontenida.
 
 ## Entregables
--   Ficheros de UI modificados en `services/aclarai-ui/` para el nuevo flujo de autenticación.
 -   Nuevo fichero de conector: `shared/aclarai_shared/connectors/google_drive.py` (o similar).
 -   Nuevo fichero de plugin: `shared/aclarai_shared/plugins/google_ai_studio_plugin.py`.
 -   Fichero modificado: `pyproject.toml` (raíz) con las nuevas dependencias.
 -   Fichero modificado: `shared/pyproject.toml` con el registro del nuevo plugin.
--   **Fichero modificado: `docs/components/gradio_import_panel.md`.**
+-   Nuevos tests unitarios para el conector y el plugin.
 
 ## Estimación de Esfuerzo (en días)
 -   3 días
