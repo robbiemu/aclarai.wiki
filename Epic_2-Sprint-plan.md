@@ -34,8 +34,10 @@
     *   The plugin's `can_accept()` method must reliably identify the `conversations.json` file structure.
     *   The `convert()` method must iterate through the conversation `mapping` in the JSON file and yield a separate `MarkdownOutput` for each distinct conversation thread found.
 *   [] Implement plugins for OpenWebUI's export formats.
-    *   Create a plugin to handle the exported `.json` format.
-    *   Create a new, specific plugin to handle the exported .txt format, which uses ### SPEAKER headers and multi-line messages.
+    *   Create a single plugin that can handle both the exported `.json` and `.txt` formats.
+    *   The plugin's `can_accept()` method should detect either format.
+    *   The `convert()` method must contain internal logic to route the input to the correct parser (`.json` or `.txt`) based on its structure.
+    *   The `.txt` parser must correctly handle `### SPEAKER` headers and ignore `<details>` blocks containing agent thoughts.
 *   [] Implement a Google Drive connector for Google AI Studio.
     *   This will be the only new import method that is not file-based.
     *   Implement the OAuth2 flow to allow users to securely grant access to their Google Drive.
